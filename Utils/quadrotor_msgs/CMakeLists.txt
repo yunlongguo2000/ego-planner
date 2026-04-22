@@ -52,8 +52,6 @@ find_package(catkin REQUIRED COMPONENTS
 )
 
 set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
-set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH}:/home/sky/gazebo_ros_pkgs/src/ego_planner/Utils/quadrotor_msgs")
-
 include_directories(
     ${catkin_INCLUDE_DIRS}
     include

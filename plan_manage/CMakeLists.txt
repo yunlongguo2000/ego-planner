@@ -5,8 +5,6 @@ set(CMAKE_BUILD_TYPE "Release")
 ADD_COMPILE_OPTIONS(-std=c++11 )
 ADD_COMPILE_OPTIONS(-std=c++14 )
 set(CMAKE_CXX_FLAGS_RELEASE "-O3 -Wall -g")
-set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH}:/home/sky/gazebo_ros_pkgs/src/ego_planner/Utils/quadrotor_msgs")
-
 find_package(Eigen3 REQUIRED)
 find_package(PCL 1.7 REQUIRED)
 
