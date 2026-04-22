@@ -1,0 +1,119 @@
+  <launch>
+    <arg name="map_size_x" value="180"/>
+    <arg name="map_size_y" value="100"/>
+    <arg name="map_size_z" value="10"/>
+    <!-- <arg name="map_size_x" value="100"/>
+    <arg name="map_size_y" value="100"/>
+    <arg name="map_size_z" value=" 5"/> -->
+    <!-- <arg name="vehicle_type" value="typhoon_h480"/> -->
+    <!-- <arg name="odom_topic" value="/mavros/local_position/odom" /> -->
+    <arg name="odom_topic_0" value="/typhoon_h480_0/mavros/local_position/odom" />
+    <arg name="odom_topic_1" value="/typhoon_h480_1/mavros/local_position/odom" />
+    <arg name="odom_topic_2" value="/typhoon_h480_2/mavros/local_position/odom" />
+    <arg name="odom_topic_3" value="/typhoon_h480_3/mavros/local_position/odom" />
+    <arg name="odom_topic_4" value="/typhoon_h480_4/mavros/local_position/odom" />
+    <arg name="odom_topic_5" value="/typhoon_h480_5/mavros/local_position/odom" />
+
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_0_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_0_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_1_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_1_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_2_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_2_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_3_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_3_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_4_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_4_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_5_map_to_world"
+    args="0.0 0.0 0 0.0 0.0 0.0 /map /world 40" />
+    <node pkg="tf" type="static_transform_publisher" name="typhoon_h480_5_world_to_ground_plane"
+    args="0.0 0.0 0 0.0 0.0 0.0 /world /ground_plane 40" />
+
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="0"/>
+
+        <arg name="target_x" value="-15.19"/>
+        <arg name="target_y" value="-0.35"/>
+        <arg name="target_z" value="2.5"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_0)"/>
+    </include>
+
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="1"/>
+
+        <arg name="target_x" value="45.0"/>
+        <arg name="target_y" value="-0.35"/>
+        <arg name="target_z" value="3"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_1)"/>
+    </include>
+  
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="2"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-0.35"/>
+        <arg name="target_z" value="3.5"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_2)"/>
+    </include>
+
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="3"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="0.35"/>
+        <arg name="target_z" value="4"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_3)"/>
+    </include>
+
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="4"/>
+
+        <arg name="target_x" value="-15.19"/>
+        <arg name="target_y" value="0.35"/>
+        <arg name="target_z" value="4.5"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_4)"/>
+    </include>
+
+    <include file="$(find ego_planner)/launch/run_in_xtdrone.launch">
+        <arg name="drone_id" value="5"/>
+
+        <arg name="target_x" value="45.0"/>
+        <arg name="target_y" value="0.35"/>
+        <arg name="target_z" value="5"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic_5)"/>
+    </include>
+  </launch>
